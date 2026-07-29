@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLUSHIO — Refresh Reimagined</title>
+<meta name="description" content="SLUSHIO — real-fruit slush drinks in 12 flavors. Build your recipe, find a store nearby, and shop the lineup.">
+<meta name="theme-color" content="#0e1024">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='80'%3E%F0%9F%A5%A4%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader">
+  <svg class="preloader-glass" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 6 H72 L64 92 Q64 96 60 96 H20 Q16 96 16 92 Z" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2.5"/>
+    <clipPath id="glassClip"><path d="M8 6 H72 L64 92 Q64 96 60 96 H20 Q16 96 16 92 Z"/></clipPath>
+    <rect id="preloaderFill" class="preloader-fill" x="8" y="96" width="64" height="0" clip-path="url(#glassClip)"/>
+  </svg>
+  <div class="preloader-word">SLUSHIO</div>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<div class="grain"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<div class="bg-fx" id="bgFx"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="navHeader">
+  <a href="#home" class="logo"><span class="cup">🥤</span><span>SLUSHIO</span></a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#flavors">Flavors</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#sustainability">Sustainability</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#store">Store</a>
+    <a href="#rewards">Rewards</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="cartBtn" title="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <a href="#store" class="btn-primary magnetic">Shop Now</a>
+    <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HOME / HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="section-eyebrow hero-in" style="--d:0">Blue Razz Season</div>
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="line hero-in" style="--d:1">Chill hits</span></span>
+        <span class="line-mask"><span class="line hero-in accent" style="--d:2">different here.</span></span>
+      </h1>
+      <p class="hero-sub hero-in" style="--d:3">Real fruit, real fizz, zero compromise. SLUSHIO blends craft-quality ingredients into the slush you grew up loving — reinvented for how you drink today.</p>
+      <div class="hero-cta hero-in" style="--d:4">
+        <a href="#store" class="btn-primary magnetic">Shop the Lineup</a>
+        <a href="#flavors" class="btn-ghost magnetic">Explore Flavors</a>
+      </div>
+      <div class="hero-stats hero-in" style="--d:5">
+        <div class="hero-stat"><b data-count="12">0</b><span>Flavors</span></div>
+        <div class="hero-stat"><b data-count="0" data-suffix="g">0</b><span>Artificial Dye</span></div>
+        <div class="hero-stat"><b data-count="48" data-suffix="K+">0</b><span>5-Star Sips</span></div>
+      </div>
+    </div>
+
+    <div class="can-stage hero-in" style="--d:2" id="canStage">
+      <div class="can-glow"></div>
+      <svg class="can-float" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="canGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--flavor)"/>
+            <stop offset="100%" stop-color="var(--flavor-2)"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="20" width="140" height="360" rx="24" fill="url(#canGrad)"/>
+        <rect x="30" y="20" width="140" height="70" rx="24" fill="rgba(255,255,255,0.25)"/>
+        <ellipse cx="100" cy="20" rx="70" ry="14" fill="rgba(255,255,255,0.35)"/>
+        <text x="100" y="220" text-anchor="middle" font-family="Fredoka" font-size="30" font-weight="700" fill="#ffffff">SLUSHIO</text>
+        <text x="100" y="250" text-anchor="middle" font-family="Manrope" font-size="12" letter-spacing="2" fill="rgba(255,255,255,0.85)">BLUE RAZZ</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+
+  <svg class="wave-divider" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,90 L0,90 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ FLAVORS ============ -->
+<section class="flavors" id="flavors">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">Twelve Ways To Chill</div>
+      <h2 class="section-title">Pick your flavor.<br>Watch the site change.</h2>
+      <p class="section-sub">Every SLUSHIO flavor has its own personality — tap one below and the whole page shifts to match.</p>
+    </div>
+
+    <div class="flavor-switcher reveal" id="flavorSwitcher"></div>
+
+    <div class="flavor-showcase reveal">
+      <div class="flavor-visual">
+        <div class="drip"></div>
+        <div class="flavor-emoji" id="flavorEmoji">🧊</div>
+      </div>
+      <div>
+        <h3 class="flavor-name" id="flavorName">Blue Razz</h3>
+        <p class="flavor-desc" id="flavorDesc">A tart raspberry punch with an electric-blue finish. The one that started it all.</p>
+        <div class="flavor-meta">
+          <div><b id="flavorCal">90</b><span>Calories</span></div>
+          <div><b id="flavorSugar">14g</b><span>Sugar</span></div>
+          <div><b id="flavorRating">4.9★</b><span>Rating</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INGREDIENTS ============ -->
+<section id="ingredients">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">What's Inside</div>
+      <h2 class="section-title">Nothing to hide.</h2>
+      <p class="section-sub">Every can starts with the same short list — no mystery syrups, no artificial dye.</p>
+    </div>
+    <div class="ingredients-grid reveal">
+      <div class="ingredient-card"><div class="emoji">🍓</div><h4>Real Fruit Puree</h4><p>Cold-pressed and blended in, not just flavor-adjacent.</p></div>
+      <div class="ingredient-card"><div class="emoji">🌾</div><h4>Cane Sugar</h4><p>No corn syrup, no artificial sweeteners, ever.</p></div>
+      <div class="ingredient-card"><div class="emoji">💧</div><h4>Filtered Water</h4><p>Triple-filtered for the cleanest possible base.</p></div>
+      <div class="ingredient-card"><div class="emoji">🫧</div><h4>Natural Carbonation</h4><p>Dialed in for that perfect slush fizz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUSTAINABILITY ============ -->
+<section class="sustain" id="sustainability">
+  <div class="wrap sustain-grid">
+    <div class="reveal">
+      <div class="leaf-ring">
+        <svg viewBox="0 0 260 260">
+          <circle class="ring-bg" cx="130" cy="130" r="120" fill="none" stroke-width="14"/>
+          <circle class="ring-fill" id="ringFill" cx="130" cy="130" r="120" fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 130 130)"/>
+        </svg>
+        <div class="ring-label"><b id="ringPct">0%</b><span>Recyclable</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow">Lighter Footprint</div>
+      <h2 class="section-title">Refreshing you, not the landfill.</h2>
+      <div class="sustain-list">
+        <div class="sustain-item"><div class="icon">♻️</div><div><h4>Fully Recyclable Cans</h4><p>Aluminum that can be recycled indefinitely without losing quality.</p></div></div>
+        <div class="sustain-item"><div class="icon">🌱</div><div><h4>Regenerative Fruit Sourcing</h4><p>We work with farms that rebuild soil health, not deplete it.</p></div></div>
+        <div class="sustain-item"><div class="icon">🚛</div><div><h4>Low-Carbon Shipping Routes</h4><p>Regional bottling hubs cut transport emissions significantly.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECIPES ============ -->
+<section id="recipes">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">Recipe Builder</div>
+      <h2 class="section-title">Build your perfect pour.</h2>
+      <p class="section-sub">Mix a base flavor with a boost and a rim, and we'll show you what you just made.</p>
+    </div>
+
+    <div class="recipe-builder reveal">
+      <div class="recipe-options">
+        <h4>Base Flavor</h4>
+        <div class="pill-group" id="baseGroup">
+          <button class="pill active" data-base="Blue Razz">Blue Razz</button>
+          <button class="pill" data-base="Pink Punch">Pink Punch</button>
+          <button class="pill" data-base="Lime Burst">Lime Burst</button>
+          <button class="pill" data-base="Mango Sunset">Mango Sunset</button>
+        </div>
+        <h4>Boost</h4>
+        <div class="pill-group" id="boostGroup">
+          <button class="pill active" data-boost="Extra Fizz">Extra Fizz</button>
+          <button class="pill" data-boost="Double Fruit">Double Fruit</button>
+          <button class="pill" data-boost="Mint Twist">Mint Twist</button>
+        </div>
+        <h4>Rim</h4>
+        <div class="pill-group" id="rimGroup">
+          <button class="pill active" data-rim="No Rim">No Rim</button>
+          <button class="pill" data-rim="Sugar Rim">Sugar Rim</button>
+          <button class="pill" data-rim="Salt Rim">Salt Rim</button>
+        </div>
+      </div>
+      <div class="recipe-preview" id="recipePreview">
+        <div class="glass">🥤</div>
+        <h3 id="recipeTitle">Blue Razz + Extra Fizz</h3>
+        <p id="recipeDesc">No rim — clean and classic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORE ============ -->
+<section id="store">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">Shop</div>
+      <h2 class="section-title">Grab a case.</h2>
+      <p class="section-sub">Free shipping on orders over $30. Cans ship cold-packed.</p>
+    </div>
+
+    <div class="product-grid reveal" id="productGrid"></div>
+
+    <div class="locator reveal">
+      <div class="section-eyebrow">Store Locator</div>
+      <h2 class="section-title">Or grab one nearby.</h2>
+      <div class="store-list">
+        <div class="store-card"><h4>Downtown Cooler Co.</h4><p>412 Market St — Stocking all 12 flavors, restocked Tuesdays.</p><span class="distance">0.8 mi</span></div>
+        <div class="store-card"><h4>Riverside Grab &amp; Go</h4><p>88 Harbor Ave — Open 24 hours, single cans &amp; 4-packs.</p><span class="distance">1.4 mi</span></div>
+        <div class="store-card"><h4>Uptown Fizz Mart</h4><p>1200 Sunset Blvd — Full case discounts on weekends.</p><span class="distance">2.1 mi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REWARDS ============ -->
+<section class="rewards" id="rewards">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">SLUSHIO Rewards</div>
+      <h2 class="section-title">Sip. Earn. Repeat.</h2>
+    </div>
+    <div class="rewards-card reveal">
+      <div>
+        <div class="rewards-tier">Frost Tier</div>
+        <div class="rewards-points" id="rewardsPoints">0</div>
+        <p style="color:var(--frost-dim); font-size:13.5px;">points toward Ice Tier</p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p style="font-size:12px; color:var(--frost-dim);">340 points to next tier</p>
+      </div>
+      <div class="reward-perks">
+        <div class="perk"><span class="check">✓</span> Free flavor sample on every 5th order</div>
+        <div class="perk"><span class="check">✓</span> Early access to seasonal drops</div>
+        <div class="perk"><span class="check">✓</span> Birthday month double points</div>
+        <div class="perk"><span class="check">✓</span> Members-only merch drops</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Say hi, or say more.</h2>
+      <form id="contactForm">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your name" required></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" required></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="What's up?" required></textarea></div>
+        <button type="submit" class="btn-primary">Send Message</button>
+        <p class="form-note" id="formNote">Thanks — we'll get back to you soon. 🥤</p>
+      </form>
+    </div>
+    <div class="reveal contact-info">
+      <div class="item"><div class="icon">📍</div><div><h4 style="font-family:var(--font-display); margin-bottom:4px;">HQ</h4><p style="color:var(--frost-dim); font-size:13.5px;">400 Frost Ave, Chill City</p></div></div>
+      <div class="item"><div class="icon">✉️</div><div><h4 style="font-family:var(--font-display); margin-bottom:4px;">Email</h4><p style="color:var(--frost-dim); font-size:13.5px;">hello@slushio.example</p></div></div>
+      <div class="item"><div class="icon">📞</div><div><h4 style="font-family:var(--font-display); margin-bottom:4px;">Phone</h4><p style="color:var(--frost-dim); font-size:13.5px;">(555) 010-9922</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:14px;"><span class="cup">🥤</span><span>SLUSHIO</span></div>
+        <p style="font-size:13px; color:var(--frost-dim); line-height:1.7;">Refresh reimagined, one flavor at a time.</p>
+        <div class="social-row" style="margin-top:18px;">
+          <a href="#" class="icon-btn">𝕏</a>
+          <a href="#" class="icon-btn">◎</a>
+          <a href="#" class="icon-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Shop</h5><a href="#store">All Flavors</a><a href="#store">Variety Packs</a><a href="#rewards">Rewards</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#sustainability">Sustainability</a><a href="#ingredients">Ingredients</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><h5>Support</h5><a href="#contact">Help Center</a><a href="#contact">Shipping</a><a href="#contact">Returns</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SLUSHIO. All rights reserved.</span>
+      <span>Made with 🧊 for people who like their drinks cold.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h3>Your Cart</h3><button class="close-cart" id="closeCart">✕</button></div>
+  <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty — go grab a flavor.</p></div>
+  <div class="cart-confirm" id="cartConfirm">
+    <div class="confirm-icon">✓</div>
+    <h4>Order confirmed</h4>
+    <p>Order <span id="orderNumber">#SL-0000</span> is on its way.</p>
+    <button class="btn-primary" id="continueShopping" style="width:100%; margin-top:18px;">Continue Shopping</button>
+  </div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-primary" id="checkoutBtn" style="width:100%;">Checkout</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
